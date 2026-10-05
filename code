@@ -1,0 +1,22 @@
+import numpy as np
+
+# Simulate 1,000 coin flips
+flips = np.random.choice(
+    ["Heads", "Tails"],
+    size=1000,
+    p=[0.70, 0.30]
+)
+
+# Count heads
+heads = np.sum(flips == "Heads")
+tails=np.sum(flips == "Tails")
+
+# Calculate proportion of heads
+proportion_heads = heads / 1000
+
+# Compare with expected probability
+print("Number of heads:", heads)
+print("Number of tails:", tails)
+print("Simulated proportion of heads:", proportion_heads)
+print("Expected proportion:", 0.70)
+print("Difference:", abs(proportion_heads - 0.70))
